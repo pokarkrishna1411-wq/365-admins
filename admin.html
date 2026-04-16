@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | 365 Cars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fa-solid fa-car-wrench"></i>
+                <h2>365 Cars Admin</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Admin Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login to Dashboard</button>
+                <p id="loginError" class="error-msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-car-wrench"></i>
+                <h2>Admin Panel</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active" data-tab="tab-settings"><i class="fa-solid fa-gear"></i> Website Settings</a></li>
+                <li><a href="#" data-tab="tab-responses"><i class="fa-solid fa-clipboard-list"></i> Customer Responses</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Dashboard</h1>
+                <div class="topbar-actions">
+                    <div class="preview-btns">
+                        <button class="icon-btn" id="mobilePreviewBtn" title="Mobile Preview"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                        <button class="icon-btn active" id="desktopPreviewBtn" title="Desktop Preview"><i class="fa-solid fa-desktop"></i></button>
+                    </div>
+                    <a href="index.html" target="_blank" class="btn btn-outline"><i class="fa-solid fa-eye"></i> View Live Site</a>
+                    <button class="btn btn-primary" id="saveSettingsBtn"><i class="fa-solid fa-floppy-disk"></i> Save & Publish</button>
+                    <span id="saveStatus" class="save-status"></span>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <!-- Settings Tab -->
+                <div id="tab-settings" class="tab-content active">
+                    
+                    <div class="settings-grid">
+                        <!-- Theme & Design -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-palette"></i> Theme & Design</h3>
+                            <div class="form-group">
+                                <label>Accent Color (Hex)</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="themeAccentColorPicker">
+                                    <input type="text" id="themeAccent" placeholder="#e84118">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integration -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-cloud"></i> Google Sheets Integration</h3>
+                            <p class="help-text">Enter the Google Apps Script Web App URL to enable receiving customer details onto your Google Sheet.</p>
+                            <div class="form-group">
+                                <label>Web App URL</label>
+                                <input type="url" id="googleSheetAppUrl" placeholder="https://script.google.com/macros/s/..." />
+                            </div>
+                        </div>
+
+                        <!-- Media Links -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-image"></i> Media Links</h3>
+                            <div class="form-group">
+                                <label>Logo Image Path/URL</label>
+                                <input type="text" id="logoUrl" placeholder="assets/logo.jpeg">
+                            </div>
+                            <div class="form-group">
+                                <label>Hero Background Path/URL</label>
+                                <input type="text" id="heroImageUrl" placeholder="assets/hero-bg.png">
+                            </div>
+                        </div>
+
+                        <!-- Hero Content -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-heading"></i> Hero Content</h3>
+                            <div class="form-group">
+                                <label>Website Title</label>
+                                <input type="text" id="siteTitle">
+                            </div>
+                            <div class="form-group">
+                                <label>Hero Main Title (use &lt;span class="text-accent"&gt; for color)</label>
+                                <input type="text" id="heroTitle">
+                            </div>
+                            <div class="form-group">
+                                <label>Hero Subtitle</label>
+                                <textarea id="heroSubtitle" rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Offer Section -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-tag"></i> Special Offer</h3>
+                            <div class="form-group row">
+                                <div class="col">
+                                    <label>Old Price</label>
+                                    <input type="text" id="offerOldPrice">
+                                </div>
+                                <div class="col">
+                                    <label>New Price</label>
+                                    <input type="text" id="offerNewPrice">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Offer Description</label>
+                                <textarea id="offerDescription" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Contact Details -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-address-book"></i> Contact Details</h3>
+                            <div class="form-group">
+                                <label>Phone 1</label>
+                                <input type="text" id="contactPhone1">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone 2</label>
+                                <input type="text" id="contactPhone2">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone 3</label>
+                                <input type="text" id="contactPhone3">
+                            </div>
+                            <div class="form-group">
+                                <label>Address Line 1</label>
+                                <input type="text" id="contactAddress1">
+                            </div>
+                            <div class="form-group">
+                                <label>Address Line 2</label>
+                                <input type="text" id="contactAddress2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Responses Tab -->
+                <div id="tab-responses" class="tab-content">
+                    
+                    <!-- Stats Row -->
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(76, 175, 80, 0.12); color: #4CAF50;"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statTotal">0</span>
+                                <span class="stat-label">Total Responses</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(33, 150, 243, 0.12); color: #2196F3;"><i class="fa-solid fa-calendar-day"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statToday">0</span>
+                                <span class="stat-label">Today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(255, 152, 0, 0.12); color: #FF9800;"><i class="fa-solid fa-calendar-week"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statWeek">0</span>
+                                <span class="stat-label">This Week</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(156, 39, 176, 0.12); color: #9C27B0;"><i class="fa-solid fa-car"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statUniqueCars">0</span>
+                                <span class="stat-label">Unique Cars</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card full-width">
+                        <div class="card-header-flex">
+                            <h3><i class="fa-solid fa-clipboard-list"></i> Customer Responses</h3>
+                            <div class="header-actions">
+                                <button class="btn btn-outline btn-sm" id="exportCsvBtn" title="Export to CSV"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                                <button class="btn btn-outline btn-sm" id="refreshLeadsBtn"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                                <button class="btn btn-danger btn-sm" id="clearAllLeadsBtn" title="Delete all responses"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+                            </div>
+                        </div>
+                        
+                        <div id="googleSheetWarning" class="alert-box warning hidden">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <strong>Google Sheet Not Connected!</strong><br>
+                                Please configure the Web App URL in the Settings tab to fetch live leads. Showing locally cached submissions for now.
+                            </div>
+                        </div>
+
+                        <!-- Search / Filter Bar -->
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchLeads" placeholder="Search by name, phone, or car model...">
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Date & Time</th>
+                                        <th>Customer Name</th>
+                                        <th>Phone</th>
+                                        <th>Car Model</th>
+                                        <th>Message</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leadsTableBody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer" id="tableFooter">
+                            <span id="tableCount">Showing 0 responses</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Preview Overlay -->
+    <div id="mobilePreviewOverlay" class="preview-overlay hidden">
+        <div class="preview-phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+                <span>Mobile Preview</span>
+                <button class="phone-close-btn" id="closeMobilePreview"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <iframe id="mobilePreviewFrame" src="index.html"></iframe>
+        </div>
+    </div>
+
+    <!-- Load Config Scripts first -->
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
